@@ -5,37 +5,30 @@ title: SiYuan
 icon: snap/gui/siyuan.png
 summary: Privacy-first personal knowledge base with block references and Markdown
 description: |
-  SiYuan is a personal knowledge management system that keeps its data on
-  your computer. Notes are made of blocks that can be referenced, embedded
-  and linked in both directions, and are edited as WYSIWYG Markdown. It
-  includes list outlines, database table views, flashcards with spaced
-  repetition, PDF annotation, templates, text recognition in images, AI
-  assistance through the model service you configure, a community
-  marketplace of themes and plugins, and export to Markdown, PDF, Word and
-  HTML.
+  SiYuan is a personal knowledge management system that keeps its data on your
+  computer. Notes are made of blocks that can be referenced, embedded and
+  linked in both directions, and are edited as WYSIWYG Markdown. It includes
+  outlines, database views, flashcards, PDF annotation, templates, text
+  recognition in images, AI assistance through the model service you
+  configure, a marketplace of themes and plugins, and export to Markdown, PDF,
+  Word and HTML.
 
-  Open SiYuan from the application menu or run siyuan. The first start asks
-  for a workspace, the folder that holds your notes: keep the proposed
+  **Getting started**
+
+  Open SiYuan from your application menu. The first start asks for a
+  workspace, the folder that holds your notes: keep the proposed
   ~/snap/siyuan/common/SiYuan, or choose an empty folder in your home
-  directory such as ~/SiYuan.
-
-  siyuan.cli is the command-line interface to the same workspaces:
+  directory such as ~/SiYuan. To use the same workspace from a terminal:
 
      siyuan.cli notebook list -w ~/SiYuan
      siyuan.cli search "keyword" -w ~/SiYuan
 
-  **Optional connections**
+  **Access**
 
-  To record audio into a note, run:
+  SiYuan can use workspaces and files in your home directory. To record audio
+  into a note, run:
 
      sudo snap connect siyuan:audio-record
-
-  To keep a workspace on a USB drive or another disk under /media or /mnt,
-  run:
-
-     sudo snap connect siyuan:removable-media
-
-  Updates are managed by snapd.
 license: AGPL-3.0-or-later
 grade: stable
 confinement: strict
