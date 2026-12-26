@@ -1,21 +1,20 @@
 --- a/app/electron/kernel/kernelBoot.ts
 +++ b/app/electron/kernel/kernelBoot.ts
-@@ -491,6 +491,11 @@
-             run: {exited: false, started: false},
-         };
-         const cmds: string[] = ["serve", "--port", kernelPort.toString(), "--wd", paths.appDir, "--attach-ui"];
+@@ -514,6 +514,11 @@
+         if (request.safeMode) {
+             cmds.push("--safe-mode", "true");
+         }
 +        if (process.env.SNAP) {
 +            // The kernel reads the home directory from the user database, which names the real
 +            // home; its hidden folders are out of reach, so pass the one the desktop uses
 +            cmds.push("--home-dir", app.getPath("home"));
 +        }
-         if (!startup.ownsKernel) {
-             cmds.push("--mode", "dev");
-         }
+         writeLog(`ui version [${paths.appVer}], booting kernel [${kernelPath} ${cmds.join(" ")}]`);
+         if (startup.ownsKernel) {
+             startKernelProcess(attempt, cmds);
 --- a/app/src/config/tabs/aboutTab.ts
 +++ b/app/src/config/tabs/aboutTab.ts
-@@ -13,6 +13,9 @@
- import {ipcRenderer} from "electron";
+@@ -14,5 +14,8 @@
  /// #endif
  
 +// snapd updates the snap, so the update check and the update channel are not offered
